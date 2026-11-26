@@ -17,6 +17,18 @@ public class Posicion {
         this.columna = columna;
     }
 
+    public boolean existe(){
+        if((getFila()>=0 && getFila()<8) &&
+                getColumna()>=0 && getColumna()<8)
+            return true;
+        return false;
+    }
+    
+    public boolean posibleMover(Posicion posicion){
+         return Math.abs(posicion.getFila() - fila) + Math.abs(posicion.getColumna() - columna) == 1;
+
+    }
+    
     public int getFila() {
         return fila;
     }

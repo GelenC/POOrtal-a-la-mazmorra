@@ -4,7 +4,9 @@
  */
 package personajes;
 
+import Juego.Cuadricula;
 import Juego.Posicion;
+import objetos.Arma;
 
 /**
  *
@@ -27,8 +29,8 @@ public abstract class Entidad {
         this.habilidadMagica = habilidadMagica;
     }
 
-    public abstract void mover(Posicion posicion);
-    public abstract void atacar(Entidad entidad/*, Arma arma*/);
+    public abstract void mover(Posicion newPos, Cuadricula cuadricula);
+    public abstract void atacar(Entidad entidad, Arma arma);
  
     //GETTERS Y SETTERS
     public String getNombre(){
