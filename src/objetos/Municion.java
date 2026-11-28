@@ -26,7 +26,7 @@ public class Municion extends Objeto{
     }
 
     public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
+        this.cantidad = Math.max(0, cantidad);
     }
 
     public TipoMunicion getTipo() {

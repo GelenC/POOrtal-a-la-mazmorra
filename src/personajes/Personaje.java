@@ -4,15 +4,21 @@
  */
 package personajes;
 
+import Juego.Casilla;
 import Juego.Inventario;
 import Juego.Posicion;
 import Juego.Cuadricula;
+import enumeinterfaces.ModificadorAtributos;
 import logicaArmas.Coste;
 import logicaArmas.CosteEnergia;
 import logicaArmas.CosteMana;
 import logicaArmas.Resultado;
 import objetos.Arma;
+import objetos.ArmaMagica;
 import objetos.Armadura;
+import objetos.ArmaduraMagica;
+import objetos.Contenedor;
+import objetos.Objeto;
 
 /**
  *
@@ -50,9 +56,6 @@ public class Personaje extends Entidad{
     }
 
     
-    
-
-    
     @Override
     public void mover(Posicion newPos, Cuadricula cuadricula) {
         if(this.getAccionesRestantes()>0 &&
@@ -63,16 +66,21 @@ public class Personaje extends Entidad{
             cuadricula.getCasillas()[getPosicion().getFila()][getPosicion().getColumna()].setEntidad(null);
             this.setPosicion(newPos);
             cuadricula.getCasillas()[newPos.getFila()][newPos.getColumna()].setEntidad(this);
-            setAccionesRestantes(accionesRestantes-1);
-            
+            setAccionesRestantes(accionesRestantes-1);         
         }
-
     }
 
     @Override
     public void atacar(Entidad entidad, Arma arma) {
    
     //VERIFICAR SI SE PUEDE ATACAR 
+    if (arma == null ||
+        !(entidad instanceof Enemigo) ||
+        entidad.getSalud() <= 0 ||
+        getAccionesRestantes() <= 0) {
+            return;
+}
+    
     int costeEnergia = 0;
     int costeMana = 0;
     for (Coste coste : arma.getCoste()) {
@@ -84,14 +92,12 @@ public class Personaje extends Entidad{
         }
     }
     //CONDICIONES
-       if(getAccionesRestantes()<=0 || 
-               arma.estaRoto() ||
-               getEnergia() < costeEnergia || 
-               getMana() < costeMana ||
-               (arma != armaDerecha && arma != armaIzquierda) ||
-               !arma.getAlcance().esAlcanzable(this, entidad) ||
-               !(entidad instanceof Enemigo) ){
-           return;
+       if(arma.isRoto() ||
+            getEnergia() < costeEnergia || 
+            getMana() < costeMana ||
+            (arma != armaDerecha && arma != armaIzquierda) ||
+            !arma.getAlcance().esAlcanzable(this, entidad)){
+                return;
        }
        
        
@@ -102,10 +108,7 @@ public class Personaje extends Entidad{
         
         int danio = Math.max(0, res.getNumImpactos() - armadura);
         entidad.setSalud(Math.max(0, provSalud - danio));
-        
-        if(entidad.getSalud()==0)
-            provSalud=provSalud; //LINEA SOLO PARA NO TENER ERROR
-            //INSERTAR METODO EN JUEGO PARA ELIMINAR 
+
             
      //ACTUALIZAR VALORES DEL PERSONAJE  
             setAccionesRestantes(accionesRestantes-1);
@@ -113,7 +116,7 @@ public class Personaje extends Entidad{
                 coste.ejecutarCoste(this);
             }
             arma.getAlcance().tratarPifia(arma, res);
-            if (arma.estaRoto()) {
+            if (arma.isRoto()) {
                 if (armaDerecha == arma)
                     armaDerecha = null;
                 if (armaIzquierda == arma)
@@ -129,12 +132,86 @@ public class Personaje extends Entidad{
                 this.setSalud(this.getSalud()+1);
             this.accionesRestantes=this.accionesRestantes-2;
         }
-        //NO HAY ACCIONES SUFICIENTES
     }
-    public void equipar(){
+    public void equipar(Objeto objeto, boolean manoDerecha){
+        if(getAccionesRestantes()<=0 ||
+            !inventario.buscar(objeto))
+                return;
+        
+        if(objeto instanceof Arma){
+            if(((Arma) objeto).isRoto())
+                return;
+            if (objeto == armaDerecha || objeto == armaIzquierda)
+                return;
+            if(manoDerecha)
+                armaDerecha = (Arma)objeto;
+            else
+                armaIzquierda = (Arma)objeto;
+        }
+        else if(objeto instanceof Armadura){
+            armadura = (Armadura) objeto;
+        }
+        else
+            return;
+        setAccionesRestantes(accionesRestantes - 1);
     }
-    public void buscar(){
+    
+    public void buscar(Contenedor contenedor){
+        if(contenedor == null ||
+           contenedor.getObjetos().isEmpty() ||
+           getAccionesRestantes()<=0 ||
+           !contenedor.contenedorAdyacente(getPosicion()))
+                return;
+        
+        for(Objeto c: contenedor.getObjetos()){
+            inventario.anadir(c);
+        }
+        contenedor.vaciar();
+        accionesRestantes--;
+        
     }
+    
+   //GETTERS SOBREESCRITOS
+
+    @Override
+    public int getHabilidadMagica() {
+       int habMagica = super.getHabilidadMagica();
+       if (armadura instanceof ModificadorAtributos)
+            habMagica += ((ModificadorAtributos) armadura).getModificadorHabilidadMagica();
+
+        if (armaDerecha instanceof ModificadorAtributos)
+            habMagica += ((ModificadorAtributos) armaDerecha).getModificadorHabilidadMagica();
+        if (armaIzquierda instanceof ModificadorAtributos)
+            habMagica += ((ModificadorAtributos) armaIzquierda).getModificadorHabilidadMagica();
+
+        return habMagica;
+    }
+
+    @Override
+    public int getDestreza() {
+        int destreza = super.getDestreza();
+        if (armadura instanceof ModificadorAtributos)
+            destreza += ((ModificadorAtributos) armadura).getModificadorDestreza();
+        if (armaDerecha instanceof ModificadorAtributos)
+            destreza += ((ModificadorAtributos) armaDerecha).getModificadorDestreza();
+        if (armaIzquierda instanceof ModificadorAtributos)
+            
+            destreza += ((ModificadorAtributos) armaIzquierda).getModificadorDestreza();
+        return destreza;
+    }
+
+    @Override
+    public int getFuerza() {
+       int fuerza = super.getFuerza();
+        if (armadura instanceof ModificadorAtributos)
+            fuerza += ((ModificadorAtributos) armadura).getModificadorFuerza();
+        if (armaDerecha instanceof ModificadorAtributos)
+            fuerza += ((ModificadorAtributos) armaDerecha).getModificadorFuerza();
+        if (armaIzquierda instanceof ModificadorAtributos)
+            fuerza += ((ModificadorAtributos) armaIzquierda).getModificadorFuerza();
+        return fuerza;
+    }
+    
     
   //GETTERS Y SETTERS  
 

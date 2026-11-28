@@ -28,6 +28,11 @@ public class Contenedor {
         this.posicion = posicion;
         this.objetos = objetos;
     }
+    
+    public boolean contenedorAdyacente(Posicion pos){
+        return posicion.posibleMover(pos);
+    }
+    
 
     public void vaciar(){
         objetos.clear();

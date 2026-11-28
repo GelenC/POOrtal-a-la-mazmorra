@@ -32,6 +32,4 @@ public class Armadura extends Objeto {
         this.poderProteccion = poderProteccion;
     }
     
-    
-    
 }

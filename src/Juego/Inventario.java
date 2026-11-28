@@ -7,6 +7,7 @@ package Juego;
 import java.util.ArrayList;
 import objetos.Contenedor;
 import objetos.Objeto;
+import objetos.Reliquia;
 
 /**
  *
@@ -31,9 +32,25 @@ public class Inventario {
     public Inventario(ArrayList<Objeto> inventario) {
         this.inventario = inventario;
     }
-
-    public Objeto buscar(int pos) {
-        return inventario.get(pos);
+    
+    public boolean tieneReliquia() {
+        for (Objeto objeto : inventario) {
+            if (objeto instanceof Reliquia)
+                return true;
+        }
+        return false;
+    }
+    
+    public int ValorTotal() {
+        int total = 0;
+        for (Objeto objeto : inventario) {
+            total += objeto.getValorEnMonedas();
+        }
+        return total;
+    }
+    
+    public boolean buscar(Objeto objeto) {
+        return inventario.contains(objeto);  
     }
     
     public void anadir(Objeto objeto) {

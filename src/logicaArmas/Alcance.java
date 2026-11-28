@@ -7,7 +7,6 @@ package logicaArmas;
 import objetos.Arma;
 import personajes.Entidad;
 
-
 /**
  *
  * @author gelen
@@ -15,4 +14,6 @@ import personajes.Entidad;
 public abstract class Alcance {
     public abstract void tratarPifia(Arma arma, Resultado res);
     public abstract boolean esAlcanzable(Entidad atacante, Entidad objetivo);
+    
+    
 }

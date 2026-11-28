@@ -18,8 +18,6 @@ public class Cuadricula {
     }
 
     
-    
-    
     public Casilla[][] getCasillas() {
         return casillas;
     }

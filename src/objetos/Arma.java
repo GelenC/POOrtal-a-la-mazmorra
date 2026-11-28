@@ -88,13 +88,12 @@ public abstract class Arma extends Objeto{
     }
     
     @Override
-    public int getValorEnMonedas(){
+    public int getValorEnMonedas(){ //no especifica cómo redondear 
+        if (roto)
+            return poderAtaque / 2;
         return poderAtaque;
     }
     
-    public boolean estaRoto(){
-        return roto; //EN ALCANCE/CUERPO A CUERPO/TRATAR PIFIA DESARROLLAMOS EL ROMPER
-    }
 
     public int getPoderAtaque() {
         return poderAtaque;
