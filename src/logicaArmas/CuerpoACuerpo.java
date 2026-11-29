@@ -23,26 +23,6 @@ public class CuerpoACuerpo extends Alcance{
 
     @Override
     public boolean esAlcanzable(Entidad atacante, Entidad objetivo) {
-        int filaObjetivo= objetivo.getPosicion().getFila();
-        int filaAtacante=atacante.getPosicion().getFila();
-        
-        int ColumnaObjetivo= objetivo.getPosicion().getColumna();
-        int ColumnaAtacante=atacante.getPosicion().getColumna();
-        
-        if(filaObjetivo == filaAtacante){
-            if(ColumnaObjetivo== ColumnaAtacante-1 ||
-                ColumnaObjetivo== ColumnaAtacante+1 )
-                return true;
-        }
-        else{
-            if(ColumnaObjetivo == ColumnaAtacante){
-                if(filaObjetivo== filaAtacante-1 ||
-                filaObjetivo== filaAtacante+1)
-                    return true;
-            }    
-        }
-
-        return false;
+        return atacante.getPosicion().posibleMover(objetivo.getPosicion());
     }
-    
 }

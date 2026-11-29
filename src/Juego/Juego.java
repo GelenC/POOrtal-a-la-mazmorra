@@ -15,23 +15,34 @@ import personajes.Personaje;
  * @author gelen
  */
 public class Juego {
-    private Cuadricula cuadricula;
+    private Casilla[][] casillas;
     private ArrayList<Personaje> personajes;
     private ArrayList<Enemigo> enemigos;
     private int ronda;
     private Posicion posicionSalida;
 
-    public Juego(Cuadricula cuadricula, ArrayList<Personaje> personajes, ArrayList<Enemigo> enemigos, int ronda, Posicion posicionSalida) {
-        this.cuadricula = cuadricula;
+    public Juego(Casilla[][] casillas, ArrayList<Personaje> personajes, ArrayList<Enemigo> enemigos, int ronda, Posicion posicionSalida) {
+        this.casillas = casillas;
         this.personajes = personajes;
         this.enemigos = enemigos;
         this.ronda = ronda;
         this.posicionSalida = posicionSalida;
     }
-
     public Juego() {
+        this.casillas = new Casilla[8][8];
+        this.personajes = new ArrayList<>();
+        this.enemigos = new ArrayList<>();
+        this.ronda = 1;
+
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                casillas[i][j] = new Casilla(
+                        new Posicion(i, j), null, null, false);
+            }
+        }
     }
-    
+
+
 
     public void gestionarAtaque(Entidad atacante, Entidad objetivo, Arma arma) {
         atacante.atacar(objetivo, arma);
@@ -40,24 +51,21 @@ public class Juego {
         }
     }
     public void eliminarEntidad(Entidad entidad){
-        int filaE = entidad.getPosicion().getFila();
-        int columnaE= entidad.getPosicion().getColumna();
-        
-        cuadricula.getCasillas()[filaE][columnaE].setEntidad(null);
-        
+        if (entidad.getCasilla() != null)
+            entidad.getCasilla().setEntidad(null);
+
         if(entidad instanceof Enemigo)
             enemigos.remove(entidad);
         else
             personajes.remove(entidad);
-        
     }
     
-    public Cuadricula getCuadricula() {
-        return cuadricula;
+    public Casilla[][] getCasillas() {
+        return casillas;
     }
 
-    public void setCuadricula(Cuadricula cuadricula) {
-        this.cuadricula = cuadricula;
+    public void setCasillas(Casilla[][] casillas) {
+        this.casillas = casillas;
     }
 
     public ArrayList<Personaje> getPersonajes() {

@@ -6,17 +6,13 @@ package personajes;
 
 import Juego.Casilla;
 import Juego.Inventario;
-import Juego.Posicion;
-import Juego.Cuadricula;
 import enumeinterfaces.ModificadorAtributos;
 import logicaArmas.Coste;
 import logicaArmas.CosteEnergia;
 import logicaArmas.CosteMana;
 import logicaArmas.Resultado;
 import objetos.Arma;
-import objetos.ArmaMagica;
 import objetos.Armadura;
-import objetos.ArmaduraMagica;
 import objetos.Contenedor;
 import objetos.Objeto;
 
@@ -44,8 +40,8 @@ public class Personaje extends Entidad{
     private Armadura armadura;
     private int accionesRestantes;
 
-    public Personaje(int mana, int energia, Inventario inventario, Arma armaDerecha, Arma armaIzquierda, Armadura armadura, int accionesRestantes, String nombre, int salud, Posicion posicion, int fuerza, int destreza, int habilidadMagica) {
-        super(nombre, salud, posicion, fuerza, destreza, habilidadMagica);
+    public Personaje(int mana, int energia, Inventario inventario, Arma armaDerecha, Arma armaIzquierda, Armadura armadura, int accionesRestantes, String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
+        super(nombre, salud, casilla, fuerza, destreza, habilidadMagica);
         this.mana = mana;
         this.energia = energia;
         this.inventario = inventario;
@@ -57,15 +53,15 @@ public class Personaje extends Entidad{
 
     
     @Override
-    public void mover(Posicion newPos, Cuadricula cuadricula) {
+    public void mover(Casilla destino) {
+        
         if(this.getAccionesRestantes()>0 &&
-                newPos.existe() &&
-                getPosicion().posibleMover(newPos) &&
-                cuadricula.getCasillas()[newPos.getFila()][newPos.getColumna()].libre()){
+                destino !=null &&
+                getPosicion().posibleMover(destino.getPosicion()) &&
+                destino.libre()){
             
-            cuadricula.getCasillas()[getPosicion().getFila()][getPosicion().getColumna()].setEntidad(null);
-            this.setPosicion(newPos);
-            cuadricula.getCasillas()[newPos.getFila()][newPos.getColumna()].setEntidad(this);
+            getCasilla().setEntidad(null);
+            destino.setEntidad(this);
             setAccionesRestantes(accionesRestantes-1);         
         }
     }

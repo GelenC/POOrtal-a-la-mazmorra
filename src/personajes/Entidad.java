@@ -4,7 +4,7 @@
  */
 package personajes;
 
-import Juego.Cuadricula;
+import Juego.Casilla;
 import Juego.Posicion;
 import objetos.Arma;
 
@@ -15,23 +15,28 @@ import objetos.Arma;
 public abstract class Entidad {
     private String nombre;
     private int salud;
-    private Posicion posicion;
+    private Casilla casilla;
     private int fuerza;
     private int destreza;
     private int habilidadMagica;
-    
-    public Entidad(String nombre, int salud,Posicion posicion, int fuerza, int destreza, int habilidadMagica) {
+
+    public Entidad(String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
         this.nombre = nombre;
         this.salud = salud;
-        this.posicion = posicion;
+        this.casilla = casilla;
         this.fuerza = fuerza;
         this.destreza = destreza;
         this.habilidadMagica = habilidadMagica;
     }
+    
+    
 
-    public abstract void mover(Posicion newPos, Cuadricula cuadricula);
+    public abstract void mover(Casilla destino);
     public abstract void atacar(Entidad entidad, Arma arma);
- 
+    
+    public Posicion getPosicion() {
+        return casilla.getPosicion();
+    }
     //GETTERS Y SETTERS
     public String getNombre(){
         return nombre;
@@ -39,9 +44,11 @@ public abstract class Entidad {
     public int getSalud(){
         return salud;
     }
-    public Posicion getPosicion(){
-    return posicion;
+
+    public Casilla getCasilla() {
+        return casilla;
     }
+   
     public int getFuerza(){
         return fuerza;
     }
@@ -57,9 +64,11 @@ public abstract class Entidad {
     public void setSalud(int salud){
         this.salud=salud;
     }
-    public void setPosicion(Posicion posicion){
-        this.posicion = posicion;
+
+    public void setCasilla(Casilla casilla) {
+        this.casilla = casilla;
     }
+    
     public void setFuerza(int fuerza){
         this.fuerza=fuerza;
     }

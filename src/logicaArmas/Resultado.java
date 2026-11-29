@@ -10,10 +10,10 @@ import enumeinterfaces.EstadoResultado;
  *
  * @author gelen
  */
-public class Resultado {
-    private EstadoResultado estado;
-    private int numImpactos;
-    private int numPifias;
+public record Resultado(
+        EstadoResultado estado,
+        int numImpactos,
+        int numPifias) {
 
     public Resultado(EstadoResultado estado, int numImpactos, int numPifias) {
         this.estado = estado;
@@ -25,25 +25,12 @@ public class Resultado {
         return estado;
     }
 
-    public void setEstado(EstadoResultado estado) {
-        this.estado = estado;
-    }
-
     public int getNumImpactos() {
         return numImpactos;
-    }
-
-    public void setNumImpactos(int numImpactos) {
-        this.numImpactos = numImpactos;
     }
 
     public int getNumPifias() {
         return numPifias;
     }
-
-    public void setNumPifias(int numPifias) {
-        this.numPifias = numPifias;
-    }
-    
-    
+ 
 }

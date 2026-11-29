@@ -4,8 +4,7 @@
  */
 package personajes;
 
-import Juego.Cuadricula;
-import Juego.Posicion;
+import Juego.Casilla;
 import objetos.Arma;
 
 /**
@@ -17,16 +16,17 @@ public abstract class Enemigo extends Entidad{
     private Arma arma;
     private int activacionesPorTurno;
 
-    public Enemigo(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Posicion posicion, int fuerza, int destreza, int habilidadMagica) {
-        super(nombre, salud, posicion, fuerza, destreza, habilidadMagica);
+    public Enemigo(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
+        super(nombre, salud, casilla, fuerza, destreza, habilidadMagica);
         this.valorArmadura = valorArmadura;
         this.arma = arma;
         this.activacionesPorTurno = activacionesPorTurno;
     }
-    
+
+   
 
     @Override
-    public void mover(Posicion newPos, Cuadricula cuadricula) {
+    public void mover(Casilla destino) {
         
     }
 

@@ -6,7 +6,6 @@ package objetos;
 
 import Juego.Posicion;
 import java.util.ArrayList;
-import java.util.Objects;
 
 /**
  *

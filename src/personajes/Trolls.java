@@ -4,7 +4,7 @@
  */
 package personajes;
 
-import Juego.Posicion;
+import Juego.Casilla;
 import objetos.Arma;
 
 /**
@@ -17,12 +17,14 @@ import objetos.Arma;
 //arma de potencia
 //arma alcance cuerpo a cuerpo
 public class Trolls extends Enemigo{
-    
-    public Trolls(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Posicion posicion, int fuerza, int destreza, int habilidadMagica) {
-        super(2, arma, 2, nombre, 4, posicion, 1, 1, 1);
+
+    public Trolls(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
+        super(2, arma, 2, nombre, 4, casilla, 1, 1, 1);
         arma.setValorCritico(4);
         arma.setPoderAtaque(3);
         arma.setValorPifias(1000);
     }
+    
+   
     
 }

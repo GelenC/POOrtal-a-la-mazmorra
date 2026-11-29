@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.Random;
 import logicaArmas.Alcance;
 import logicaArmas.Coste;
+import logicaArmas.CosteEnergia;
+import logicaArmas.CosteMana;
 import personajes.Entidad;
 
 /**
@@ -36,13 +38,32 @@ public abstract class Arma extends Objeto{
         this.valorCritico = valorCritico;
         this.valorPifias = valorPifias;
         this.roto = roto;
-        this.coste = coste;
+        setCoste(coste);
         this.alcance = alcance;
     }
 
+    private void validarCostes(ArrayList<Coste> coste) {
+        if (coste == null || coste.size() < 1 || coste.size() > 2) {
+            throw new IllegalArgumentException("Debe haber uno o dos costes");
+        }
+
+        int energia = 0;
+        int mana = 0;
+
+        for (Coste c : coste) {
+            if (c instanceof CosteEnergia)
+                energia++;
+            else if (c instanceof CosteMana)
+                mana++;
+            else
+                throw new IllegalArgumentException("Coste no válido");
+        }   
+
+        if (energia > 1 || mana > 1) {
+            throw new IllegalArgumentException("No se pueden repetir tipos de coste");
+        }
+    }
     
-
-
     public abstract int numeroDeDados(Entidad personaje);
     
     public Resultado calcularResultado(int numDados){
@@ -128,11 +149,12 @@ public abstract class Arma extends Objeto{
     }
 
     public ArrayList<Coste> getCoste() {
-        return coste;
+        return new ArrayList<>(coste);
     }
 
     public void setCoste(ArrayList<Coste> coste) {
-        this.coste = coste;
+        validarCostes(coste);
+        this.coste = new ArrayList<>(coste);
     }
 
     public Alcance getAlcance() {

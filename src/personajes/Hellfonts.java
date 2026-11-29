@@ -4,6 +4,7 @@
  */
 package personajes;
 
+import Juego.Casilla;
 import Juego.Posicion;
 import objetos.Arma;
 
@@ -16,12 +17,14 @@ import objetos.Arma;
  //arma alcance 2 casillas
 //municion infinita
 public class Hellfonts extends Enemigo{
-    
-    public Hellfonts(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Posicion posicion, int fuerza, int destreza, int habilidadMagica) {
-        super(1, arma, 1, nombre, 2, posicion, 1, 1, 1);
+
+    public Hellfonts(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
+        super(1, arma, 1, nombre, 2, casilla, 1, 1, 1);
         arma.setValorCritico(3);
         arma.setPoderAtaque(2);
-        arma.setValorPifias(1000);      
+        arma.setValorPifias(1000); 
     }
+    
+    
     
 }

@@ -52,7 +52,13 @@ public class Casilla {
     }
 
     public void setEntidad(Entidad entidad) {
+        if (this.entidad != null) {
+        this.entidad.setCasilla(null);
+        }
         this.entidad = entidad;
+        if (entidad != null) {
+            entidad.setCasilla(this);
+        }
     }
 
     public boolean isObstaculo() {
