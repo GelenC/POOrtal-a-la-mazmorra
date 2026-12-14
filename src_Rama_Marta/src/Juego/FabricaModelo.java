@@ -25,7 +25,6 @@ import personajes.Revenants;
 import personajes.Trolls;
 
 public final class FabricaModelo {
-
     public static final int ACCIONES_POR_TURNO = 2;
 
     private FabricaModelo() { }
@@ -44,37 +43,29 @@ public final class FabricaModelo {
                 throw new IllegalArgumentException("Tipo de arma desconocido: " + codigo);
         }
     }
-
     public static Armadura crearArmadura(String nombre, int proteccion) {
         return new Armadura(proteccion, nombre);
     }
-
     public static Armadura crearArmaduraMagica(String nombre, int proteccion, int modF, int modD, int modH) {
         return new ArmaduraMagica(modF, modD, modH, proteccion, nombre);
     }
-
     public static Municion crearMunicion(String nombre, TipoMunicion tipo, int cantidad) {
         return new Municion(cantidad, tipo, nombre);
     }
-
     public static Reliquia crearReliquia(String nombre) {
         return new Reliquia(nombre);
     }
-
     public static Contenedor crearContenedor(String nombre, Posicion posicion) {
         return new Contenedor(nombre, posicion, new ArrayList<Objeto>());
     }
-
     public static void anadirAContenedor(Contenedor contenedor, Objeto objeto) {
         contenedor.anadirObjeto(objeto);
     }
-
     public static Personaje crearPersonaje(String nombre, int salud, int fuerza, int destreza,
             int habilidadMagica, int energia, int mana, Casilla casilla) {
         return new Personaje(mana, energia, new Inventario(), null, null, null,
                 ACCIONES_POR_TURNO, nombre, salud, casilla, fuerza, destreza, habilidadMagica);
     }
-
     public static Enemigo crearEnemigo(String codigo, String nombre, Casilla casilla) {
         switch (codigo) {
             case "ER": return new Revenants(armaPotenciaBase(), nombre, casilla);
@@ -90,17 +81,14 @@ public final class FabricaModelo {
     private static ArmaPotencia armaPotenciaBase() {
         return new ArmaPotencia(1, 1, 1000, false, costeFicticio(), new CuerpoACuerpo(), "Garras");
     }
-
     private static ArrayList<Coste> costeFicticio() {
         ArrayList<Coste> costes = new ArrayList<>();
         costes.add(new CosteEnergia(1));
         return costes;
     }
-
     public static void anadirAInventario(Personaje p, Objeto o) {
         p.getInventario().anadir(o);
     }
-
     public static boolean equiparArma(Personaje p, Arma arma, boolean manoDerecha) {
         if (arma.isRoto()) {
             return false;
@@ -112,23 +100,18 @@ public final class FabricaModelo {
         }
         return true;
     }
-
     public static void equiparArmadura(Personaje p, Armadura armadura) {
         p.setArmadura(armadura);
     }
-
     public static void colocar(Entidad e, Casilla c) {
         c.setEntidad(e);
     }
-
     public static void colocarContenedor(Casilla c, Contenedor k) {
         c.setContenedor(k);
     }
-
     public static void marcarObstaculo(Casilla c) {
         c.setObstaculo(true);
     }
-
     public static boolean estaLibre(Casilla c) {
         return c.libre();
     }
