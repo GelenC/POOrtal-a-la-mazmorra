@@ -26,24 +26,21 @@ import personajes.Enemigo;
 import personajes.Personaje;
 
 public class GestorPartidas {
-
     public void guardarPartida(Juego juego, String rutaArchivo) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(rutaArchivo))) {
             out.writeObject(juego);
         }
     }
-
     public Juego cargarPartida(String rutaArchivo) throws IOException, ClassNotFoundException {
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(rutaArchivo))) {
             return (Juego) in.readObject();
         }
     }
-
     public Juego importarPartida(String rutaArchivo) throws IOException, FormatoPartidaException {
         Lector lector = new Lector(leerLineas(rutaArchivo));
         Juego juego = new Juego();
         boolean haySalida = false;
-
+        
         while (lector.hayMas()) {
             String linea = lector.siguiente();
             try {
@@ -82,7 +79,6 @@ public class GestorPartidas {
         }
         return juego;
     }
-
     private void leerObstaculos(Juego juego, String linea) throws FormatoPartidaException {
         String[] c = linea.strip().split("\\s+");
         if ((c.length - 1) % 2 != 0) {
@@ -219,11 +215,9 @@ public class GestorPartidas {
         }
         return FabricaModelo.crearArma(c[0], nombre, poder, critico, pifias, rota, costes, alcance, modF, modD, modH);
     }
-
     private static boolean esSi(String valor) {
         return valor.equalsIgnoreCase("Sí") || valor.equalsIgnoreCase("Si");
     }
-
     private static TipoMunicion tipoMunicion(String codigo) throws FormatoPartidaException {
         switch (codigo) {
             case "PE": return TipoMunicion.PERDIGONES;
@@ -232,7 +226,6 @@ public class GestorPartidas {
             default: throw new FormatoPartidaException("tipo de munición desconocido: " + codigo);
         }
     }
-
     private static String[] campos(String linea) {
         String[] c = linea.strip().split("\\t+");
         for (int i = 0; i < c.length; i++) {
@@ -240,7 +233,6 @@ public class GestorPartidas {
         }
         return c;
     }
-
     private static Posicion posicion(String x, String y) throws FormatoPartidaException {
         Posicion p = new Posicion(Integer.parseInt(x), Integer.parseInt(y));
         if (!p.existe()) {
@@ -248,7 +240,6 @@ public class GestorPartidas {
         }
         return p;
     }
-
     private static Casilla casilla(Juego juego, Posicion p) {
         return juego.getCasillas()[p.getFila()][p.getColumna()];
     }
@@ -260,7 +251,6 @@ public class GestorPartidas {
             return Files.readAllLines(Paths.get(ruta), StandardCharsets.ISO_8859_1);
         }
     }
-
     private static class Lector {
         private final List<String> lineas;
         private int pos = 0;
@@ -274,7 +264,7 @@ public class GestorPartidas {
             saltarVacias();
             return pos < lineas.size();
         }
-
+        
         String siguiente() throws FormatoPartidaException {
             saltarVacias();
             if (pos >= lineas.size()) {
@@ -283,7 +273,6 @@ public class GestorPartidas {
             numero = pos + 1;
             return lineas.get(pos++);
         }
-
         private void saltarVacias() {
             while (pos < lineas.size() && lineas.get(pos).isBlank()) {
                 pos++;
