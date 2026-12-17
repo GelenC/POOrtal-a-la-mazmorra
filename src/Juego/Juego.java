@@ -10,18 +10,15 @@ import personajes.Enemigo;
 import personajes.Entidad;
 import personajes.Personaje;
 import java.util.Random;
-import enumeinterfaces.TipoMunicion;
-import logicaArmas.ADistancia;
 import logicaArmas.Coste;
 import logicaArmas.CosteEnergia;
-import logicaArmas.CuerpoACuerpo;
 import objetos.ArmaDestreza;
 import objetos.ArmaPotencia;
-import objetos.Municion;
 import personajes.Hellfonts;
 import personajes.Myrias;
 import personajes.Revenants;
 import personajes.Trolls;
+
 
 /**
  *
@@ -84,11 +81,13 @@ public class Juego {
     }
     
     // Nombre del equipo para el ranking: "Nombre1 & Nombre2" (o solo el nombre si juega uno)
-    public String getNombreEquipo() {
-        ArrayList<String> nombres = new ArrayList<>();
-        for (Personaje p : personajes)
-            nombres.add(p.getNombre());
-        return String.join(" & ", nombres);
+    public String getNombreEquipo(){
+        String nombre = "";
+        for(Personaje p : personajes){
+            if(!nombre.isEmpty()) nombre += " & ";
+            nombre += p.getNombre();
+        }
+        return nombre;
     }
    
     public ArrayList<Enemigo> generarEnemigos() {
@@ -140,25 +139,26 @@ public class Juego {
     private Enemigo elegirEnemigoAleatorio() {
         int tirada = tirarDados();
         if (tirada <= 40)                       // 1-40: 40%
-            return new Revenants(0, crearArmaCuerpoACuerpo(1, 2), 1, "Revenant", 2, null, 1, 1, 1);
+            return new Revenants(crearArmaCuerpoACuerpo(), "Revenant", null);
         if (tirada <= 65)                       // 41-65: 25%
-            return new Myrias(1, crearArmaCuerpoACuerpo(1, 2), 1, "Myria", 2, null, 1, 1, 1);
+            return new Myrias(crearArmaCuerpoACuerpo(), "Myria", null);
         if (tirada <= 90)                       // 66-90: 25%
-            return new Hellfonts(1, crearArmaADistancia(), 1, "Hellfont", 2, null, 1, 1, 1);
-        return new Trolls(2, crearArmaCuerpoACuerpo(3, 4), 2, "Troll", 4, null, 1, 1, 1);   // 91-100: 10%
+            return new Hellfonts(crearArmaADistancia(), "Hellfont", null);
+        return new Trolls(crearArmaCuerpoACuerpo(), "Troll", null);   // 91-100: 10%
     }
 
-    private Arma crearArmaCuerpoACuerpo(int poder, int critico) {
+    // El constructor de cada enemigo fija el poder, el critico, las pifias y el alcance del arma
+    private ArmaPotencia crearArmaCuerpoACuerpo() {
         ArrayList<Coste> costes = new ArrayList<>();
         costes.add(new CosteEnergia(0));        // el arma exige algun coste pero los enemigos no gastan nada asique 0
-        return new ArmaPotencia(poder, critico, 1000, false, costes, new CuerpoACuerpo(), "Arma de enemigo");
+        return new ArmaPotencia(1, 2, 1000, false, costes, null, "Arma de enemigo");
     }
 
-    private Arma crearArmaADistancia() {
+    // El constructor de Hellfonts fija el poder, el critico, las pifias, el alcance y la municion
+    private ArmaDestreza crearArmaADistancia() {
         ArrayList<Coste> costes = new ArrayList<>();
         costes.add(new CosteEnergia(0));
-        Municion infinita = new Municion(Integer.MAX_VALUE, TipoMunicion.PIEDRAS, "Municion infinita");
-        return new ArmaDestreza(2, 3, 1000, false, costes, new ADistancia(2, infinita), "Arma de Hellfont");
+        return new ArmaDestreza(1, 2, 1000, false, costes, null, "Arma de enemigo");
     }
     
     // Victoria: un personaje lleva la reliquia y esta en la casilla de salida
