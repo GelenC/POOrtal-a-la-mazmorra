@@ -76,11 +76,19 @@ public class Juego {
             personajes.remove(entidad);
     }
     
-    public int calcularPuntuacion() {
+    public int calcularPuntuacionTotal() {
         int total = 0;
         for (Personaje p : personajes)
             total += p.calcularPuntuacion();
         return total;
+    }
+    
+    // Nombre del equipo para el ranking: "Nombre1 & Nombre2" (o solo el nombre si juega uno)
+    public String getNombreEquipo() {
+        ArrayList<String> nombres = new ArrayList<>();
+        for (Personaje p : personajes)
+            nombres.add(p.getNombre());
+        return String.join(" & ", nombres);
     }
    
     public ArrayList<Enemigo> generarEnemigos() {
@@ -156,7 +164,7 @@ public class Juego {
     // Victoria: un personaje lleva la reliquia y esta en la casilla de salida
     public boolean esVictoria() {
         if (posicionSalida == null)
-        return false;
+            return false;
         for (Personaje p : personajes) {
             Casilla casilla = p.getCasilla();
             if (casilla != null && p.getInventario().tieneReliquia() && esSalida(casilla))
