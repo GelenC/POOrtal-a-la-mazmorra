@@ -165,7 +165,7 @@ public class InicializadorPartida {
 
         Alcance alcance;
         if (random.nextBoolean()) {
-            alcance = new CuerpoACuerpo(1 + random.nextInt(2));
+            alcance = new CuerpoACuerpo();
         } else {
             TipoMunicion tm = TipoMunicion.values()[random.nextInt(TipoMunicion.values().length)];
             alcance = new ADistancia(2 + random.nextInt(2), FabricaModelo.crearMunicion("Munición", tm, 0));
