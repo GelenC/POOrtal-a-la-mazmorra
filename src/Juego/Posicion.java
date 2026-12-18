@@ -4,11 +4,13 @@
  */
 package Juego;
 
+import java.io.Serializable;
+
 /**
  *
  * @author gelen
  */
-public class Posicion {
+public class Posicion implements Serializable{
     private int fila;
     private int columna;
 

@@ -16,9 +16,9 @@ public class Municion extends Objeto{
 
     public Municion(int cantidad, TipoMunicion tipo, String nombre) {
         super(nombre);
-        this.cantidad = cantidad;
+        this.cantidad = Math.max(0, cantidad);
         this.tipo = tipo;
-    }
+}
 
    
     public int getCantidad() {

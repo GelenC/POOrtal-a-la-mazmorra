@@ -5,38 +5,48 @@
 package objetos;
 
 import Juego.Posicion;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  *
  * @author gelen
  */
+public class Contenedor implements Serializable {
 
-/*
-    CAMBIOS UML:
-        -anadirObjeto
-        
-*/
-public class Contenedor {
     private String nombre;
     private Posicion posicion;
     private ArrayList<Objeto> objetos;
+    private final boolean temporal;
 
-    public Contenedor(String nombre, Posicion posicion, ArrayList<Objeto> objetos) {
+    public Contenedor(String nombre, Posicion posicion,
+            ArrayList<Objeto> objetos) {
+
+        this(nombre, posicion, objetos, false);
+    }
+
+    public Contenedor(String nombre, Posicion posicion,
+            ArrayList<Objeto> objetos, boolean temporal) {
+
         this.nombre = nombre;
         this.posicion = posicion;
         this.objetos = objetos;
+        this.temporal = temporal;
     }
-    
-    public boolean contenedorAdyacente(Posicion pos){
+
+    public boolean isTemporal() {
+        return temporal;
+    }
+
+    public boolean contenedorAdyacente(Posicion pos) {
         return posicion.posibleMover(pos);
     }
-    
 
-    public void vaciar(){
+    public void vaciar() {
         objetos.clear();
     }
-    public void anadirObjeto(Objeto objeto){
+
+    public void anadirObjeto(Objeto objeto) {
         objetos.add(objeto);
     }
 
@@ -63,6 +73,4 @@ public class Contenedor {
     public void setObjetos(ArrayList<Objeto> objetos) {
         this.objetos = objetos;
     }
-    
-    
 }

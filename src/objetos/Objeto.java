@@ -4,11 +4,13 @@
  */
 package objetos;
 
+import java.io.Serializable;
+
 /**
  *
  * @author gelen
  */
-public abstract class Objeto {
+public abstract class Objeto implements Serializable{
     private String nombre;
 
     public Objeto(String nombre) {

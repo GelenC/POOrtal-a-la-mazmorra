@@ -4,13 +4,21 @@
  */
 package Juego;
 
+import java.io.Serializable;
+import java.util.UUID;
+
 /**
  *
  * @author olaya
  */
+public record RegistroRanking(
+        String nombre,
+        int puntos,
+        UUID idPartida) implements Serializable {
 
-import java.io.Serializable;
+    // Mantiene la compatibilidad con el constructor anterior.
+    public RegistroRanking(String nombre, int puntos) {
 
-public record RegistroRanking(String nombre, int puntos) implements Serializable {
+        this(nombre, puntos, UUID.randomUUID());
+    }
 }
-

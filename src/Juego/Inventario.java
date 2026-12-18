@@ -4,8 +4,11 @@
  */
 package Juego;
 
+import enumeinterfaces.TipoMunicion;
+import java.io.Serializable;
 import java.util.ArrayList;
 import objetos.Contenedor;
+import objetos.Municion;
 import objetos.Objeto;
 import objetos.Reliquia;
 
@@ -22,7 +25,7 @@ import objetos.Reliquia;
             -eliminar
             -limpiar
 */
-public class Inventario {
+public class Inventario implements Serializable{
     private ArrayList<Objeto> inventario;
 
     public Inventario() {
@@ -32,6 +35,20 @@ public class Inventario {
     public Inventario(ArrayList<Objeto> inventario) {
         this.inventario = inventario;
     }
+    
+    public Municion buscarMunicion(TipoMunicion tipo) {
+    for (Objeto objeto : inventario) {
+        if (objeto instanceof Municion) {
+            Municion municion = (Municion) objeto;
+
+            if (municion.getTipo() == tipo &&
+                municion.getCantidad() > 0) {
+                return municion;
+            }
+        }
+    }
+    return null;
+}
     
     public boolean tieneReliquia() {
         for (Objeto objeto : inventario) {

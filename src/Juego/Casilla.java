@@ -4,6 +4,7 @@
  */
 package Juego;
 
+import java.io.Serializable;
 import objetos.Contenedor;
 import personajes.Entidad;
 
@@ -11,7 +12,7 @@ import personajes.Entidad;
  *
  * @author gelen
  */
-public class Casilla {
+public class Casilla implements Serializable{
     private Posicion posicion;
     private Contenedor contenedor;
     private Entidad entidad;

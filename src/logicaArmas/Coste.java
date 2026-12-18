@@ -4,13 +4,14 @@
  */
 package logicaArmas;
 
+import java.io.Serializable;
 import personajes.Personaje;
 
 /**
  *
  * @author gelen
  */
-public abstract class Coste {
+public abstract class Coste implements Serializable{
     private int cantidad;
 
     public Coste(int cantidad) {
