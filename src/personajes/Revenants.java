@@ -5,26 +5,28 @@
 package personajes;
 
 import Juego.Casilla;
-import Juego.Posicion;
-import objetos.Arma;
-import objetos.Armadura;
+import logicaArmas.CuerpoACuerpo;
+import objetos.ArmaPotencia;
 
 /**
  *
- * @author gelen
+ * @author gelen (y Marta)
  */
 
 //arma de potencia
 //arma alcance cuerpo a cuerpo
 public class Revenants extends Enemigo{
 
-    public Revenants(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
+    /* (Marta) He modificado el constructor:
+    * Cambio Arma por ArmaPotencia para que no se puedan crear Revenants con ningún otro tipo de arma 
+    * Quito los argumentos predeterminados, ya que de nada sirve meterlos si super ya les da un valor determinado
+    * Añado el alcance cuerpo a cuerpo
+    */
+    public Revenants(ArmaPotencia arma, String nombre, Casilla casilla) {
         super(0, arma, 1, nombre, 2, casilla, 1, 1, 1);
         arma.setValorCritico(2);
         arma.setPoderAtaque(1);
         arma.setValorPifias(1000);
+        arma.setAlcance(new CuerpoACuerpo());
     }
-    
-    
-    
 }

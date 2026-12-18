@@ -6,6 +6,7 @@ package personajes;
 
 import Juego.Casilla;
 import Juego.Posicion;
+import logicaArmas.Resultado;
 import objetos.Arma;
 
 /**
@@ -29,10 +30,10 @@ public abstract class Entidad {
         this.habilidadMagica = habilidadMagica;
     }
     
-    
-
-    public abstract void mover(Casilla destino);
-    public abstract void atacar(Entidad entidad, Arma arma);
+    /* (Marta) CAMBIO VOID A BOOLEAN */
+    public abstract boolean mover(Casilla destino);
+    /* (Marta) CAMBIO VOID A RESULTADO */
+    public abstract Resultado atacar(Entidad entidad, Arma arma);
     
     public Posicion getPosicion() {
         return casilla.getPosicion();
@@ -78,6 +79,4 @@ public abstract class Entidad {
     public void setHabilidadMagica(int habilidadMagica){
         this.habilidadMagica=habilidadMagica;
     }
-    
-    
 }

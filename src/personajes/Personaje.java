@@ -18,7 +18,7 @@ import objetos.Objeto;
 
 /**
  *
- * @author gelen
+ * @author gelen (y Marta)
  */
 
 /*
@@ -31,6 +31,7 @@ public class Personaje extends Entidad{
     public static final int ENERGIA_MAXIMA = 5;
     public static final int MANA_MAXIMO = 5;
     public static final int SALUD_MAXIMA = 5;
+    public static final int ACCIONES_POR_TURNO = 2;
     
     private int mana;
     private int energia;
@@ -52,9 +53,9 @@ public class Personaje extends Entidad{
         this.accionesRestantes = accionesRestantes;
     }
 
-    
+    /* (Marta) CAMBIO VOID A BOOLEAN */
     @Override
-    public void mover(Casilla destino) {
+    public boolean mover(Casilla destino) {
         
         if(this.getAccionesRestantes()>0 &&
                 destino !=null &&
@@ -63,19 +64,22 @@ public class Personaje extends Entidad{
             
             getCasilla().setEntidad(null);
             destino.setEntidad(this);
-            setAccionesRestantes(accionesRestantes-1);         
+            setAccionesRestantes(accionesRestantes-1);   
+            return true;
         }
+        return false;
     }
 
+    /* (Marta) CAMBIO VOID A RESULTADO. He añadido también return null y return res */
     @Override
-    public void atacar(Entidad entidad, Arma arma) {
+    public Resultado atacar(Entidad entidad, Arma arma) {
    
     //VERIFICAR SI SE PUEDE ATACAR 
     if (arma == null ||
         !(entidad instanceof Enemigo) ||
         entidad.getSalud() <= 0 ||
         getAccionesRestantes() <= 0) {
-            return;
+            return null;
 }
     
     int costeEnergia = 0;
@@ -94,7 +98,7 @@ public class Personaje extends Entidad{
             getMana() < costeMana ||
             (arma != armaDerecha && arma != armaIzquierda) ||
             !arma.getAlcance().esAlcanzable(this, entidad)){
-                return;
+                return null;
        }
        
        
@@ -119,15 +123,16 @@ public class Personaje extends Entidad{
                 if (armaIzquierda == arma)
                     armaIzquierda = null;
             }
+        return res;
     }
 
     public void descansar(){
-        if(accionesRestantes>=2){
+        if(accionesRestantes>=1){
             this.energia = ENERGIA_MAXIMA;
             this.mana = MANA_MAXIMO;
             if(this.getSalud()<SALUD_MAXIMA)
                 this.setSalud(this.getSalud()+1);
-            this.accionesRestantes=this.accionesRestantes-2;
+            this.accionesRestantes=this.accionesRestantes-1;
         }
     }
     public void equipar(Objeto objeto, boolean manoDerecha){
@@ -168,6 +173,11 @@ public class Personaje extends Entidad{
         
     }
     
+    // (Marta) Método para reestablecer las acciones de los personajes
+    public void reestablecerAcciones(){
+        accionesRestantes = ACCIONES_POR_TURNO;
+    }
+
    //GETTERS SOBREESCRITOS
 
     @Override
@@ -207,12 +217,6 @@ public class Personaje extends Entidad{
         if (armaIzquierda instanceof ModificadorAtributos)
             fuerza += ((ModificadorAtributos) armaIzquierda).getModificadorFuerza();
         return fuerza;
-    }
-    
-  //PUNTUACION
-    public int calcularPuntuacion() {
-        this.puntos = inventario.ValorTotal();
-        return puntos;
     }
     
     
@@ -273,6 +277,19 @@ public class Personaje extends Entidad{
     public void setAccionesRestantes(int accionesRestantes) {
         this.accionesRestantes = accionesRestantes;
     }
+    
+    // (Marta) Para guardar la puntuación de cada personaje
+    public int getPuntos(){
+        return puntos;
+    }
+    
+    // (Olaya) PUNTUACION
+    public int calcularPuntuacion() {
+        this.puntos = inventario.ValorTotal();
+        return puntos;
+    }
+
    
+    
     
 }

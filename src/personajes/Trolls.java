@@ -5,11 +5,12 @@
 package personajes;
 
 import Juego.Casilla;
-import objetos.Arma;
+import logicaArmas.CuerpoACuerpo;
+import objetos.ArmaPotencia;
 
 /**
  *
- * @author gelen
+ * @author gelen (y Marta)
  */
 
 //Troll lanza 4 dados de ataque, como su fuerza es 1, el poder del arma debe ser 3
@@ -18,13 +19,18 @@ import objetos.Arma;
 //arma alcance cuerpo a cuerpo
 public class Trolls extends Enemigo{
 
-    public Trolls(int valorArmadura, Arma arma, int activacionesPorTurno, String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
+    /* (Marta) He modificado el constructor:
+    * Cambio Arma por ArmaPotencia para que no se puedan crear Trolls con ningún otro tipo de arma 
+    * Quito los argumentos predeterminados, ya que de nada sirve meterlos si super ya les da un valor determinado
+    * Añado el alcance cuerpo a cuerpo
+    */
+    public Trolls(ArmaPotencia arma, String nombre, Casilla casilla) {
         super(2, arma, 2, nombre, 4, casilla, 1, 1, 1);
         arma.setValorCritico(4);
         arma.setPoderAtaque(3);
         arma.setValorPifias(1000);
+        arma.setAlcance(new CuerpoACuerpo());
     }
     
-   
     
 }

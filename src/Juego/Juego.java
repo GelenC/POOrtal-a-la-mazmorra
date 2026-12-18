@@ -4,25 +4,17 @@
  */
 package Juego;
 
-import java.util.ArrayList;
+import java.util.*;
 import objetos.Arma;
-import personajes.Enemigo;
-import personajes.Entidad;
-import personajes.Personaje;
-import java.util.Random;
-import logicaArmas.Coste;
-import logicaArmas.CosteEnergia;
-import objetos.ArmaDestreza;
-import objetos.ArmaPotencia;
-import personajes.Hellfonts;
-import personajes.Myrias;
-import personajes.Revenants;
-import personajes.Trolls;
-
+import personajes.*;
+import enumeinterfaces.EstadoPartida;
+import enumeinterfaces.TipoMunicion;
+import logicaArmas.*;
+import objetos.*;
 
 /**
  *
- * @author gelen
+ * @author gelen (y Marta)
  */
 public class Juego {
     private Casilla[][] casillas;
@@ -30,9 +22,11 @@ public class Juego {
     private ArrayList<Enemigo> enemigos;
     private int ronda;
     private Posicion posicionSalida;
+    private int turno;                  // jugador 1 = 0 ; jugador 2 = 1
+    private EstadoPartida estado = EstadoPartida.EN_CURSO;
     private final Random random = new Random();
     private static final int UMBRAL_REFUERZOS = 50;
-   
+    private ArrayList<String> registro = new ArrayList<>();
 
     public Juego(Casilla[][] casillas, ArrayList<Personaje> personajes, ArrayList<Enemigo> enemigos, int ronda, Posicion posicionSalida) {
         this.casillas = casillas;
@@ -55,8 +49,6 @@ public class Juego {
         }
     }
 
-
-
     public void gestionarAtaque(Entidad atacante, Entidad objetivo, Arma arma) {
         atacante.atacar(objetivo, arma);
         if (objetivo.getSalud() <= 0) {
@@ -72,24 +64,126 @@ public class Juego {
         else
             personajes.remove(entidad);
     }
+      
+    public Casilla[][] getCasillas() {
+        return casillas;
+    }
+
+    public void setCasillas(Casilla[][] casillas) {
+        this.casillas = casillas;
+    }
+
+    public ArrayList<Personaje> getPersonajes() {
+        return personajes;
+    }
+
+    public void setPersonajes(ArrayList<Personaje> personajes) {
+        this.personajes = personajes;
+    }
+
+    public ArrayList<Enemigo> getEnemigos() {
+        return enemigos;
+    }
+
+    public void setEnemigos(ArrayList<Enemigo> enemigos) {
+        this.enemigos = enemigos;
+    }
+
+    public int getRonda() {
+        return ronda;
+    }
+
+    public void setRonda(int ronda) {
+        this.ronda = ronda;
+    }
+
+    public Posicion getPosicionSalida() {
+        return posicionSalida;
+    }
+
+    public void setPosicionSalida(Posicion posicionSalida) {
+        this.posicionSalida = posicionSalida;
+    }    
     
+    /* (Marta) Método para gestionar las activaciones por turno de los enemigos */
+    public void activarEnemigos(){
+        for(Enemigo e : enemigos){
+            registro.addAll(e.activarEnemigos(personajes, casillas));
+        }
+        
+        for(Personaje p : new ArrayList<Personaje>(personajes)){    //Creo copia para que no salte excepción
+            if(p.getSalud() <= 0) {
+                registro.add(p.getNombre() + " derrotado");
+                eliminarEntidad(p);
+            }
+        }
+    }
+    
+    public EstadoPartida getEstado(){
+        return estado;
+    }
+
+    // (Marta) Método para finalizar la partida
+    public void finalizarPartida(EstadoPartida ep){
+        if(ep == EstadoPartida.EN_CURSO) return;
+        estado = ep;
+        if(ep == EstadoPartida.VICTORIA) calcularPuntuacionTotal();
+    }
+    
+    public void comprobarEstadoPartida(){
+        if(estado != EstadoPartida.EN_CURSO) return;
+        if(esVictoria()) finalizarPartida(EstadoPartida.VICTORIA);
+        else if(esDerrota()) finalizarPartida(EstadoPartida.DERROTA);
+    }
+    
+    // (Marta) Métodos para gestionar rondas y turnos
+    public void iniciarRonda() {
+        turno = 0;
+        for (Personaje p : personajes) {
+            p.reestablecerAcciones();
+        }
+    }
+    
+    private void finalizarRonda(){
+        activarEnemigos();
+        comprobarEstadoPartida();
+        if(estado != EstadoPartida.EN_CURSO) return;
+        for(Enemigo nuevoE : generarEnemigos()){
+            registro.add("Aparece " + nuevoE.getNombre() + " en (" + nuevoE.getPosicion().getFila() + 
+                         "," + nuevoE.getPosicion().getColumna()+ ")");
+        }
+        ronda++;
+        iniciarRonda();
+    }
+
+    public Personaje getPersonaje() {
+        if (estado != EstadoPartida.EN_CURSO || turno >= personajes.size()) return null;
+        return personajes.get(turno);
+    }
+
+    public void siguienteTurno() {
+        comprobarEstadoPartida();
+        if(estado != EstadoPartida.EN_CURSO) return;
+        turno++;
+        if (turno >= personajes.size()) {
+            finalizarRonda();
+        }
+    }
+    
+    public ArrayList<String> recogerRegistro(){
+        ArrayList<String> copia = new ArrayList<String>(registro);
+        registro.clear();   //Vacío original para que no salga dos veces
+        return copia;
+    }
+    
+    // OLAYA
     public int calcularPuntuacionTotal() {
         int total = 0;
         for (Personaje p : personajes)
             total += p.calcularPuntuacion();
         return total;
     }
-    
-    // Nombre del equipo para el ranking: "Nombre1 & Nombre2" (o solo el nombre si juega uno)
-    public String getNombreEquipo(){
-        String nombre = "";
-        for(Personaje p : personajes){
-            if(!nombre.isEmpty()) nombre += " & ";
-            nombre += p.getNombre();
-        }
-        return nombre;
-    }
-   
+
     public ArrayList<Enemigo> generarEnemigos() {
         ArrayList<Enemigo> nuevos = new ArrayList<>();      
         // tirada (1-100) + ronda*2: si no supera 50, no aparece nadie
@@ -139,32 +233,31 @@ public class Juego {
     private Enemigo elegirEnemigoAleatorio() {
         int tirada = tirarDados();
         if (tirada <= 40)                       // 1-40: 40%
-            return new Revenants(crearArmaCuerpoACuerpo(), "Revenant", null);
+            return new Revenants(crearArmaCuerpoACuerpo(1, 2), "Revenant", null);
         if (tirada <= 65)                       // 41-65: 25%
-            return new Myrias(crearArmaCuerpoACuerpo(), "Myria", null);
+            return new Myrias(crearArmaCuerpoACuerpo(1, 2), "Myria", null);
         if (tirada <= 90)                       // 66-90: 25%
             return new Hellfonts(crearArmaADistancia(), "Hellfont", null);
-        return new Trolls(crearArmaCuerpoACuerpo(), "Troll", null);   // 91-100: 10%
+        return new Trolls(crearArmaCuerpoACuerpo(3, 4), "Troll", null);   // 91-100: 10%
     }
 
-    // El constructor de cada enemigo fija el poder, el critico, las pifias y el alcance del arma
-    private ArmaPotencia crearArmaCuerpoACuerpo() {
+    private ArmaPotencia crearArmaCuerpoACuerpo(int poder, int critico) {
         ArrayList<Coste> costes = new ArrayList<>();
         costes.add(new CosteEnergia(0));        // el arma exige algun coste pero los enemigos no gastan nada asique 0
-        return new ArmaPotencia(1, 2, 1000, false, costes, null, "Arma de enemigo");
+        return new ArmaPotencia(poder, critico, 1000, false, costes, new CuerpoACuerpo(), "Arma de enemigo");
     }
 
-    // El constructor de Hellfonts fija el poder, el critico, las pifias, el alcance y la municion
     private ArmaDestreza crearArmaADistancia() {
         ArrayList<Coste> costes = new ArrayList<>();
         costes.add(new CosteEnergia(0));
-        return new ArmaDestreza(1, 2, 1000, false, costes, null, "Arma de enemigo");
+        Municion infinita = new Municion(Integer.MAX_VALUE, TipoMunicion.PIEDRAS, "Municion infinita");
+        return new ArmaDestreza(2, 3, 1000, false, costes, new ADistancia(2, infinita), "Arma de Hellfont");
     }
     
     // Victoria: un personaje lleva la reliquia y esta en la casilla de salida
     public boolean esVictoria() {
         if (posicionSalida == null)
-            return false;
+        return false;
         for (Personaje p : personajes) {
             Casilla casilla = p.getCasilla();
             if (casilla != null && p.getInventario().tieneReliquia() && esSalida(casilla))
@@ -178,44 +271,12 @@ public class Juego {
         return personajes.isEmpty();
     }
     
-    public Casilla[][] getCasillas() {
-        return casillas;
+    public String getNombreEquipo(){
+        String nombre = "";
+        for(Personaje p : personajes){
+            if(!nombre.isEmpty()) nombre += " & ";
+            nombre += p.getNombre();
+        }
+    return nombre;
     }
-
-    public void setCasillas(Casilla[][] casillas) {
-        this.casillas = casillas;
-    }
-
-    public ArrayList<Personaje> getPersonajes() {
-        return personajes;
-    }
-
-    public void setPersonajes(ArrayList<Personaje> personajes) {
-        this.personajes = personajes;
-    }
-
-    public ArrayList<Enemigo> getEnemigos() {
-        return enemigos;
-    }
-
-    public void setEnemigos(ArrayList<Enemigo> enemigos) {
-        this.enemigos = enemigos;
-    }
-
-    public int getRonda() {
-        return ronda;
-    }
-
-    public void setRonda(int ronda) {
-        this.ronda = ronda;
-    }
-
-    public Posicion getPosicionSalida() {
-        return posicionSalida;
-    }
-
-    public void setPosicionSalida(Posicion posicionSalida) {
-        this.posicionSalida = posicionSalida;
-    }
-    
 }
