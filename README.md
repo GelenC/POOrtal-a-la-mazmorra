@@ -85,4 +85,64 @@
 - Se garantiza que los enemigos den prioridad al ataque cuando exista un personaje dentro de su alcance.
 - Se calcula la puntuación teniendo en cuenta el inventario y el equipo de todos los participantes.
 - Se incorpora automáticamente el resultado de las partidas ganadas al ranking.
-- Se adapta la importación de partidas al formato facilitado por el profesor, incluyendo todos los atributos requer
+- Se adapta la importación de partidas al formato facilitado por el profesor, incluyendo todos los atributos requeridos
+
+-----------------------------------------------------------------------------
+
+DIVISIÓN DE LA INTERFAZ
+
+Persona 1 — Tablero y representación gráfica
+Responsable de todo lo relacionado con la visualización y el movimiento de las entidades dentro de la mazmorra.
+- Creación del tablero de 8 × 8.
+- Incorporación de la imagen de fondo del tablero.
+- Creación y posicionamiento de los 64 botones transparentes.
+- Representación gráfica de los personajes y enemigos.
+- Representación de obstáculos, contenedores y casilla de salida.
+- Selección de casillas mediante clics.
+- Movimiento animado de los personajes.
+- Movimiento animado de los enemigos.
+- Actualización de la apariencia del personaje según su armadura equipada.
+- Representación de las armas equipadas en ambas manos.
+- Eliminación visual de las entidades derrotadas.
+- Actualización gráfica del tablero cuando aparecen refuerzos.
+Persona 2 — Inventario y equipamiento
+Responsable de la interfaz relacionada con los objetos y las características del personaje.
+- Visualización del inventario.
+- Representación gráfica de los objetos.
+- Visualización de las características de armas, armaduras y munición.
+- Selección de objetos del inventario.
+- Equipamiento de armas en la mano derecha e izquierda.
+- Equipamiento y retirada de armaduras.
+- Gestión de la munición y recarga de armas.
+- Interfaz de búsqueda y recogida de objetos de los contenedores.
+- Visualización de la salud, energía, maná y atributos del personaje.
+- Visualización de las acciones restantes.
+Persona 3 — Combate y gestión de turnos
+Responsable de la interacción durante la partida y la ejecución de las acciones de combate.
+- Selección del arma con la que atacar.
+- Selección del enemigo objetivo, utilizando las coordenadas proporcionadas por el tablero.
+- Ejecución de ataques.
+- Visualización del resultado de las tiradas.
+- Visualización de impactos, críticos, pifias y daño.
+- Botón para descansar.
+- Botón para finalizar el turno.
+- Gestión del cambio de jugador.
+- Gestión del cambio de ronda.
+- Ejecución de las activaciones de los enemigos.
+- Registro de acontecimientos de la partida.
+- Detección de victoria y derrota.
+Persona 4 — Menús, gestión de partidas y ranking
+Responsable de todas las pantallas externas al desarrollo de la partida.
+- Diseño del menú principal.
+- Pantalla de creación de una nueva partida.
+- Selección del número de jugadores.
+- Introducción de los nombres de los personajes.
+- Importación de partidas desde archivos TXT.
+- Guardado de partidas.
+- Carga de partidas guardadas.
+- Pantalla de victoria.
+- Pantalla de derrota.
+- Visualización de la puntuación final.
+- Pantalla del ranking.
+- Navegación entre pantallas.
+- Gestión visual de errores al importar, guardar o cargar archivos.
