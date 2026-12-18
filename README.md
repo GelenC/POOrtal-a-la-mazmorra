@@ -85,9 +85,4 @@
 - Se garantiza que los enemigos den prioridad al ataque cuando exista un personaje dentro de su alcance.
 - Se calcula la puntuación teniendo en cuenta el inventario y el equipo de todos los participantes.
 - Se incorpora automáticamente el resultado de las partidas ganadas al ranking.
-- Se adapta la importación de partidas al formato facilitado por el profesor, incluyendo todos los atributos requeridos.
-- Se mantiene la separación entre la lógica del juego y la futura interfaz gráfica.
-
-
-### Clases Revenants, Myrias, Hellfonts y Trolls
-- Se conservan los constructores y las características establecidos en la rama de Marta, sin modificaciones posteriores relevantes.
+- Se adapta la importación de partidas al formato facilitado por el profesor, incluyendo todos los atributos requer
