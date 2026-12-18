@@ -39,6 +39,7 @@ public class Personaje extends Entidad{
     private Arma armaIzquierda;
     private Armadura armadura;
     private int accionesRestantes;
+    private int puntos;
 
     public Personaje(int mana, int energia, Inventario inventario, Arma armaDerecha, Arma armaIzquierda, Armadura armadura, int accionesRestantes, String nombre, int salud, Casilla casilla, int fuerza, int destreza, int habilidadMagica) {
         super(nombre, salud, casilla, fuerza, destreza, habilidadMagica);
@@ -208,6 +209,12 @@ public class Personaje extends Entidad{
         return fuerza;
     }
     
+  //PUNTUACION
+    public int calcularPuntuacion() {
+        this.puntos = inventario.ValorTotal();
+        return puntos;
+    }
+    
     
   //GETTERS Y SETTERS  
 
@@ -267,6 +274,5 @@ public class Personaje extends Entidad{
         this.accionesRestantes = accionesRestantes;
     }
    
-    
     
 }
